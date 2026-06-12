@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>РЖД Цифровая грамотность</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="login-screen is-visible" id="loginScreen" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <div class="brand login-brand">
+        <div class="brand-mark" aria-hidden="true">Р</div>
+        <div>
+          <p class="brand-title" data-i18n="brandTitle">РЖД Цифровая грамотность</p>
+          <p class="brand-subtitle" data-i18n="loginSubtitle">Вход в учебную базу сотрудников</p>
+        </div>
+      </div>
+      <div class="auth-grid">
+        <form class="auth-form" id="loginForm">
+          <div>
+            <p class="eyebrow" data-i18n="loginKicker">Авторизация</p>
+            <h1 id="loginTitle" data-i18n="loginTitle">Вход по логину и паролю</h1>
+          </div>
+          <label>
+            <span data-i18n="loginLabel">Логин</span>
+            <input id="loginInput" type="text" autocomplete="username" placeholder="ivanov">
+          </label>
+          <label>
+            <span data-i18n="passwordLabel">Пароль</span>
+            <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••">
+          </label>
+          <button class="primary-button" type="submit" data-i18n="loginButton">Войти</button>
+          <p class="login-hint" data-i18n="loginHint">Введите логин и пароль учетной записи или зарегистрируйтесь в форме справа.</p>
+          <p class="inline-note" id="loginMessage" role="status"></p>
+        </form>
+
+        <form class="auth-form register-form" id="registerForm">
+          <div>
+            <p class="eyebrow" data-i18n="registerKicker">Регистрация</p>
+            <h2 data-i18n="registerTitle">Новый пользователь</h2>
+          </div>
+          <div class="compact-fields">
+            <label>
+              <span data-i18n="lastNameLabel">Фамилия</span>
+              <input id="registerLastName" type="text" autocomplete="family-name" placeholder="Сидорова">
+            </label>
+            <label>
+              <span data-i18n="firstNameLabel">Имя</span>
+              <input id="registerFirstName" type="text" autocomplete="given-name" placeholder="Елена">
+            </label>
+            <label>
+              <span data-i18n="patronymicLabel">Отчество</span>
+              <input id="registerPatronymic" type="text" autocomplete="additional-name" placeholder="Игоревна">
+            </label>
+          </div>
+          <label>
+            <span data-i18n="registerLoginLabel">Логин для входа</span>
+            <input id="registerLogin" type="text" autocomplete="username" placeholder="sidorova">
+          </label>
+          <label>
+            <span data-i18n="registerPasswordLabel">Пароль</span>
+            <input id="registerPassword" type="password" autocomplete="new-password" placeholder="••••••••">
+          </label>
+          <button class="secondary-button" type="submit" data-i18n="registerButton">Зарегистрироваться</button>
+          <p class="inline-note" id="registerMessage" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" hidden>
+    <aside class="sidebar" aria-label="Навигация">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Р</div>
+        <div>
+          <p class="brand-title" data-i18n="brandTitle">РЖД Цифровая грамотность</p>
+          <p class="brand-subtitle" data-i18n="brandSubtitle">Учебные модули для сотрудников</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item is-active" type="button" data-view="overview">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span data-i18n="navOverview">Обзор</span>
+        </button>
+        <button class="nav-item" type="button" data-view="instruction">
+          <span class="nav-icon" aria-hidden="true">i</span>
+          <span data-i18n="navInstruction">Инструкция</span>
+        </button>
+        <button class="nav-item" type="button" data-view="diagnostic">
+          <span class="nav-icon" aria-hidden="true">✓</span>
+          <span data-i18n="navDiagnostic">Диагностика</span>
+        </button>
+        <button class="nav-item" type="button" data-view="modules">
+          <span class="nav-icon" aria-hidden="true">□</span>
+          <span data-i18n="navModules">Модули</span>
+        </button>
+        <button class="nav-item" type="button" data-view="report">
+          <span class="nav-icon" aria-hidden="true">%</span>
+          <span data-i18n="navReport">Отчет</span>
+        </button>
+        <button class="nav-item" type="button" data-view="journal" hidden>
+          <span class="nav-icon" aria-hidden="true">≡</span>
+          <span data-i18n="navJournal">Журнал</span>
+        </button>
+        <button class="nav-item" type="button" data-view="admin" hidden>
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span data-i18n="navAdmin">Админ-панель</span>
+        </button>
+      </nav>
+
+      <button class="ghost-button" type="button" id="resetButton" data-i18n="resetProgress">Сбросить прогресс</button>
+      <button class="ghost-button" type="button" id="logoutButton" data-i18n="logoutButton">Выйти</button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" data-i18n="appKicker">Адаптивная обучающая система</p>
+          <h1 id="viewTitle">Обзор</h1>
+        </div>
+        <div class="top-actions">
+          <div class="language-switch" aria-label="Language switch">
+            <button class="lang-button is-active" type="button" data-lang="ru">RU</button>
+            <button class="lang-button" type="button" data-lang="en">EN</button>
+          </div>
+          <div class="profile-strip" aria-live="polite">
+            <span id="profileName">ФИО не указано</span>
+            <strong id="levelBadge">0% готовности</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="view is-visible" id="overviewView" aria-labelledby="viewTitle">
+        <div class="summary-grid">
+          <article class="metric">
+            <span class="metric-label" data-i18n="overallProgressLabel">Общий прогресс</span>
+            <strong id="overallProgress">0%</strong>
+            <div class="meter"><span id="overallBar"></span></div>
+          </article>
+          <article class="metric">
+            <span class="metric-label" data-i18n="completedModulesLabel">Завершено модулей</span>
+            <strong id="completedModules">0 из 6</strong>
+            <p id="completedHint">Начните с любого учебного модуля.</p>
+          </article>
+          <article class="metric">
+            <span class="metric-label" data-i18n="averageScoreLabel">Средний результат тестов</span>
+            <strong id="averageScore">0%</strong>
+            <p data-i18n="averageScoreHint">Учитываются только пройденные тесты.</p>
+          </article>
+        </div>
+
+        <div class="work-layout">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="fioTitle">Данные обучающегося</h2>
+            </div>
+            <div class="fio-card">
+              <label>
+                <span data-i18n="lastNameLabel">Фамилия</span>
+                <input id="lastNameInput" type="text" maxlength="40" autocomplete="family-name" placeholder="Иванова">
+              </label>
+              <label>
+                <span data-i18n="firstNameLabel">Имя</span>
+                <input id="firstNameInput" type="text" maxlength="40" autocomplete="given-name" placeholder="Анастасия">
+              </label>
+              <label>
+                <span data-i18n="patronymicLabel">Отчество</span>
+                <input id="patronymicInput" type="text" maxlength="40" autocomplete="additional-name" placeholder="Евгеньевна">
+              </label>
+              <button class="primary-button" type="button" id="saveProfileButton" data-i18n="saveFio">Сохранить ФИО</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="routeTitleText">Рекомендуемый порядок</h2>
+              <button class="text-button" type="button" data-jump="diagnostic" data-i18n="goLearning">Перейти к обучению</button>
+            </div>
+            <div class="route-visual" aria-label="Схема прохождения модулей">
+              <svg viewBox="0 0 760 220" role="img" aria-labelledby="routeTitle routeDesc">
+                <title id="routeTitle">Последовательность учебных модулей</title>
+                <desc id="routeDesc">Шесть станций обучения цифровой грамотности.</desc>
+                <path class="route-line" d="M60 120 C150 54, 236 54, 326 118 S500 178, 586 112 S666 54, 718 96"/>
+                <g class="station" data-station="hotkeys" transform="translate(60 120)">
+                  <circle r="25"></circle>
+                  <text y="5">1</text>
+                </g>
+                <g class="station" data-station="windows" transform="translate(190 70)">
+                  <circle r="25"></circle>
+                  <text y="5">2</text>
+                </g>
+                <g class="station" data-station="security" transform="translate(326 118)">
+                  <circle r="25"></circle>
+                  <text y="5">3</text>
+                </g>
+                <g class="station" data-station="excel" transform="translate(470 166)">
+                  <circle r="25"></circle>
+                  <text y="5">4</text>
+                </g>
+                <g class="station" data-station="word" transform="translate(602 100)">
+                  <circle r="25"></circle>
+                  <text y="5">5</text>
+                </g>
+                <g class="station" data-station="reports" transform="translate(718 96)">
+                  <circle r="25"></circle>
+                  <text y="5">6</text>
+                </g>
+              </svg>
+              <div class="route-labels">
+                <span>Горячие клавиши</span>
+                <span>Windows</span>
+                <span>Безопасность</span>
+                <span>Excel</span>
+                <span>Word</span>
+                <span>Отчеты</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="insight-grid">
+          <section class="panel scenario-panel">
+            <div class="panel-head">
+              <h2 data-i18n="scenarioTitle">РЖД-сценарий дня</h2>
+            </div>
+            <div id="scenarioCard"></div>
+          </section>
+          <section class="panel skill-panel">
+            <div class="panel-head">
+              <h2 data-i18n="skillMapTitle">Карта навыков</h2>
+            </div>
+            <div id="skillMap" class="skill-map"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="nextActionsTitle">Ближайшие действия</h2>
+          </div>
+          <div class="next-actions" id="nextActions"></div>
+        </section>
+
+      </section>
+
+      <section class="view" id="instructionView">
+        <section class="panel instruction-panel" id="instructionPanel"></section>
+      </section>
+
+      <section class="view" id="diagnosticView">
+        <div class="learning-layout">
+          <aside class="module-picker panel" aria-label="Выбор модуля">
+            <div class="panel-head">
+              <h2 data-i18n="modulesToPass">Модули для прохождения</h2>
+            </div>
+            <div id="modulePicker" class="module-picker-list"></div>
+          </aside>
+
+          <section class="panel learning-panel">
+            <div class="panel-head learning-head">
+              <div>
+                <p class="eyebrow" id="activeModuleKicker">Модуль</p>
+                <h2 id="activeModuleTitle">Название модуля</h2>
+              </div>
+              <span class="status-pill" id="activeModuleProgress">0%</span>
+            </div>
+
+            <div class="tab-row" role="tablist" aria-label="Разделы модуля">
+              <button class="tab-button is-active" type="button" data-tab="theory">Теория</button>
+              <button class="tab-button" type="button" data-tab="test">Тест</button>
+            </div>
+
+            <article class="module-section is-visible" id="theoryPanel"></article>
+            <article class="module-section" id="testPanel"></article>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="modulesView">
+        <div class="module-grid" id="moduleGrid"></div>
+      </section>
+
+      <section class="view" id="reportView">
+        <section class="panel report-panel" id="reportPanel"></section>
+      </section>
+
+      <section class="view" id="journalView">
+        <div class="journal-layout">
+          <section class="panel" id="calendarPanel"></section>
+          <section class="panel" id="surveyStatsPanel"></section>
+          <section class="panel journal-panel" id="testingJournalPanel"></section>
+        </div>
+      </section>
+
+      <section class="view" id="adminView">
+        <div class="admin-layout">
+          <section class="panel" id="adminStatsPanel"></section>
+          <section class="panel" id="adminTestsPanel"></section>
+          <section class="panel admin-users-panel" id="adminUsersPanel"></section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <noscript>
+    Для работы обучающей системы необходимо включить JavaScript в браузере.
+  </noscript>
+  <script src="script.js"></script>
+</body>
+</html>
